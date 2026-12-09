@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VHM Tech — Engenharia de software, infraestrutura e consultoria</title>
+<meta name="description" content="Engenharia de software, infraestrutura e dados para operações que não podem parar. Remoto em todo o Brasil, presencial na Grande São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['"Space Grotesk"','system-ui','sans-serif'],body:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']},colors:{obs:'var(--bg)',carb:'var(--bg2)',line:'var(--line)',sig:'var(--sig)',mute:'var(--mute)',fg:'var(--fg)',acc:'var(--accent)'},borderRadius:{DEFAULT:'2px'}}}}
+</script>
+<style>
+:root{--bg:#F7F9FC;--bg2:#EEF3F8;--line:#D8E1EA;--line2:#7AAFE0;--fg:#172B4D;--mute:#52657A;--sig:#0078D4;--accent:#0078D4;--accenth:#106EBE;--btnfg:#FFFFFF;--hover:#E8F2FB;--err:#B91C1C;color-scheme:light}
+:root[data-theme="light"]{--bg:#F7F9FC;--bg2:#EEF3F8;--line:#D8E1EA;--line2:#7AAFE0;--fg:#172B4D;--mute:#52657A;--sig:#0078D4;--accent:#0078D4;--accenth:#106EBE;--btnfg:#FFFFFF;--hover:#E8F2FB;--err:#B91C1C;color-scheme:light}
+:root[data-theme="dark"]{--bg:#17212B;--bg2:#202E3C;--line:#34485B;--line2:#438AC4;--fg:#F1F6FA;--mute:#B2C1CE;--sig:#4AA3E0;--accent:#1683D8;--accenth:#3B9AE3;--btnfg:#FFFFFF;--hover:#263849;--err:#FCA5A5;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,.logo,.disp{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.03em}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sec{border-top:1px solid var(--line);padding:104px 0}
+.route-hidden{display:none!important}
+.route-nav a[aria-current=page]{color:var(--accent)}
+.mobile-menu{display:none}
+@media(max-width:1023px){.mobile-menu{display:grid}.route-nav.open{display:flex;position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;gap:0;padding:10px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(23,43,77,.1)}.route-nav.open a{padding:10px 0}}
+.carousel{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--bg2);box-shadow:0 18px 44px rgba(23,43,77,.12)}
+.carousel img{display:block;width:100%;height:clamp(260px,48vw,560px);object-fit:cover}
+.carousel-caption{position:absolute;inset:auto 0 0;padding:64px 28px 24px;color:#fff;background:linear-gradient(transparent,rgba(8,28,48,.85))}
+.carousel-controls{position:absolute;right:16px;bottom:20px;display:flex;align-items:center;gap:8px}
+.carousel-control{width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(12,35,57,.48);color:#fff;cursor:pointer}
+.carousel-dots{display:flex;gap:7px;margin-right:8px}
+.carousel-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+.carousel-dot[aria-current=true]{background:#fff;transform:scale(1.25)}
+.split{display:grid;gap:40px}
+@media(min-width:1024px){.split{grid-template-columns:340px 1fr;gap:64px}.split>.side{position:sticky;top:104px;align-self:start}}
+.btn{display:inline-block;background:var(--accent);color:var(--btnfg);font-weight:500;padding:.85rem 1.4rem;border-radius:2px;transition:background .15s,transform .15s;cursor:pointer;border:0;font:inherit;font-weight:500}
+.btn:hover{background:var(--accenth)}.btn:active{transform:translateY(1px)}
+.lnk{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px;transition:text-decoration-color .15s}
+.lnk:hover{text-decoration-color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sig);display:inline-block}
+.tg{width:36px;height:36px;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line);border-radius:2px;background:none;cursor:pointer;transition:color .15s,border-color .15s}
+.tg:hover{color:var(--fg);border-color:var(--line2)}
+.tg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tg .moon{display:none}:root[data-theme="light"] .tg .sun{display:none}:root[data-theme="light"] .tg .moon{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.acc-b{transition:none!important}}
+/* accordion */
+.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc-h{display:flex;align-items:center;gap:20px;width:100%;text-align:left;padding:26px 0;background:none;border:0;color:var(--fg);cursor:pointer;transition:padding .2s}
+.acc-h:hover{padding-left:10px}
+.acc-h .t{font-size:clamp(1.5rem,3vw,2.2rem);flex:1}
+.acc-h .ic{width:16px;height:16px;position:relative;flex:none}
+.acc-h .ic::before,.acc-h .ic::after{content:"";position:absolute;background:var(--fg);left:0;top:7px;width:16px;height:2px;transition:transform .25s}
+.acc-h .ic::after{transform:rotate(90deg)}
+.acc.open .ic::after{transform:rotate(0)}
+.acc.open .ic::before,.acc.open .ic::after{background:var(--accent)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-b>div{overflow:hidden}
+.acc-b p{max-width:580px}
+/* stack grid */
+.tool-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media(min-width:640px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.tool-grid{grid-template-columns:repeat(4,1fr)}}
+.tool-card{padding:26px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);transition:background .15s,border-color .15s}
+.tool-card:hover{background:var(--hover)}
+.tool-logo{width:72px;height:46px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;border-radius:4px;padding:4px;transition:border-color .15s}
+.tool-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.tool-card:hover .tool-logo{border-color:var(--accent);color:var(--sig)}
+/* cases */
+.row{border-top:1px solid var(--line);padding:26px 0;display:grid;gap:10px 32px;transition:background .15s,padding .2s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--hover);padding-left:12px}
+.row[hidden]{display:none}
+@media(min-width:900px){.cs{grid-template-columns:48px 1fr 240px}}
+.chip{font-size:14px;color:var(--mute);border-bottom:2px solid transparent;padding:2px 0;background:none;cursor:pointer}
+.chip:hover{color:var(--fg)}.chip[aria-pressed=true]{color:var(--fg);border-bottom-color:var(--accent)}
+/* steps */
+.steps{display:grid;gap:40px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(4,1fr);gap:0}.steps li{border-left:1px solid var(--line);padding:0 24px}.steps li:first-child{border-left:0;padding-left:0}}
+.num{font:700 clamp(4rem,8vw,6.5rem)/1 'Space Grotesk',sans-serif;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:1px var(--line2);transition:-webkit-text-stroke-color .2s}
+.steps li:hover .num{-webkit-text-stroke-color:var(--accent)}
+/* contact */
+.cta{background:#E8F2FB;color:#172B4D;border-top:0}
+.cta .lnk{text-decoration-color:#7AAFE0}.cta .lnk:hover{text-decoration-color:#0078D4}
+.cta label{color:#52657A}
+.cta input,.cta select,.cta textarea{border-bottom-color:#7AAFE0;color:#172B4D}
+.cta input:focus,.cta select:focus,.cta textarea:focus{border-bottom-color:#0078D4}
+.cta .btn{background:#0078D4;color:#fff;font-weight:600}.cta .btn:hover{background:#106EBE}
+.cta a:focus-visible,.cta button:focus-visible{outline-color:#0078D4}
+.cta .err{color:#FECACA}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:.6rem 0;color:var(--fg);font:inherit;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--sig)}
+select option{background:var(--bg2);color:var(--fg)}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.err{color:var(--err)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="fixed left-0 right-0 z-50 bg-obs border-b border-line h-16" style="top:env(safe-area-inset-top,0px)">
+  <div class="wrap h-full flex items-center justify-between gap-4">
+    <a href="#/home" class="flex items-center gap-2" aria-label="VHM Tech"><span class="logo text-xl">VHM</span><span class="mono text-[11px] border border-line px-1.5 py-0.5 text-mute">TECH</span></a>
+    <nav id="nav" class="route-nav hidden lg:flex gap-6 text-sm text-mute" aria-label="Páginas">
+      <a class="hover:text-fg" href="#/home">Início</a>
+      <a class="hover:text-fg" href="#/frentes">Frentes</a>
+      <a class="hover:text-fg" href="#/ferramentas">Ferramentas</a>
+      <a class="hover:text-fg" href="#/cases">Cases</a>
+      <a class="hover:text-fg" href="#/operacao">Operação</a>
+      <a class="hover:text-fg" href="#/lideranca">Liderança</a>
+      <a class="hover:text-fg" href="#/contato">Contato</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <button type="button" class="tg mobile-menu lg:hidden" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <span class="hidden md:flex items-center gap-2 text-xs text-mute"><span class="dot"></span>Disponível para projetos</span>
+      <button type="button" class="tg" id="tg" aria-label="Alternar entre tema claro e escuro">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+      <a href="#/contato" class="btn !py-2 !px-4 text-sm">Iniciar contato</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section data-page="home" style="padding:calc(64px + 80px) 0 56px">
+  <div class="wrap">
+    <h1 class="text-[2.7rem] sm:text-6xl lg:text-[6rem] leading-[0.96] max-w-5xl">Engenharia de software, infraestrutura e dados para operações que não podem parar.</h1>
+    <div class="mt-14 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6">
+        <p class="text-mute text-lg max-w-lg">A VHM Tech projeta, constrói e monitora sistemas, redes e arquiteturas cloud para empresas e profissionais. Experiência real de sistemas financeiros aplicada ao tamanho do seu negócio.</p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4"><a class="btn" href="https://wa.me/5511930342036" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="lnk text-sm" href="#/frentes">Ver frentes de atuação</a></div>
+      </div>
+      <dl class="lg:col-span-6 lg:col-start-7 text-sm">
+        <div class="grid grid-cols-[130px_1fr] py-3 border-t border-line"><dt class="text-mute">Experiência</dt><dd><span class="mono">8+</span> anos em engenharia crítica</dd></div>
+        <div class="grid grid-cols-[130px_1fr] py-3 border-t border-line"><dt class="text-mute">Setores</dt><dd>Fintech, investment banking, varejo e SaaS</dd></div>
+        <div class="grid grid-cols-[130px_1fr] py-3 border-t border-line"><dt class="text-mute">Modelo</dt><dd>Sob demanda, projeto fechado ou consultoria</dd></div>
+        <div class="grid grid-cols-[130px_1fr] py-3 border-t border-line"><dt class="text-mute">Faturamento</dt><dd>Nota Fiscal (CNPJ / MEI)</dd></div>
+        <div class="grid grid-cols-[130px_1fr] py-3 border-t border-b border-line"><dt class="text-mute">Atendimento</dt><dd>Remoto em todo o Brasil. Presencial em Cotia, Osasco, Barueri/Alphaville e capital.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section data-page="home" class="pb-20">
+  <div class="wrap">
+    <div class="flex items-end justify-between gap-6 mb-5">
+      <div><span class="mono text-xs text-acc">VHM TECH // SOLUÇÕES</span><h2 class="text-2xl md:text-3xl mt-2">Tecnologia que impulsiona seu negócio</h2></div>
+      <span class="hidden sm:block text-sm text-mute">Conheça nosso trabalho</span>
+    </div>
+    <div class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Apresentação dos serviços VHM Tech">
+      <img id="carouselImage" src="assets-carroussel/Estúdio Tech VHM em Tons de Ciano.png" alt="Materiais e soluções digitais da VHM Tech">
+      <div class="carousel-caption"><p class="mono text-xs">VHM TECH // <span id="carouselCount">01 / 06</span></p><h3 id="carouselTitle" class="text-2xl md:text-4xl mt-1">Soluções digitais para impulsionar o seu negócio</h3></div>
+      <div class="carousel-controls"><div class="carousel-dots" id="carouselDots" aria-label="Selecionar apresentação"></div><button class="carousel-control" type="button" id="carouselPrev" aria-label="Imagem anterior">‹</button><button class="carousel-control" type="button" id="carouselNext" aria-label="Próxima imagem">›</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="frentes" data-page="frentes" class="sec">
+  <div class="wrap split">
+    <div class="side"><h2 class="text-3xl md:text-5xl">O que a VHM Tech entrega</h2><p class="text-mute mt-4 text-sm">Cinco frentes que se combinam em um mesmo projeto.</p></div>
+    <div id="acc"></div>
+  </div>
+</section>
+
+<!-- NOVA SEÇÃO: FERRAMENTAS & ECOSSISTEMA TÉCNICO COM LOGOS -->
+<section id="stack" data-page="ferramentas" class="sec bg-carb">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="mono text-xs text-acc">STACK // INFRAESTRUTURA, OBSERVABILITY & CI/CD</span>
+        <h2 class="text-3xl md:text-5xl mt-2">Ferramentas e tecnologias</h2>
+      </div>
+      <p class="text-mute text-sm max-w-md">Plataformas padrão de mercado aplicadas em monitoramento, orquestração cloud, redes corporativas e esteiras de entrega contínua.</p>
+    </div>
+    <div class="tool-grid" id="toolgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="segmentos" data-page="frentes">
+  <div class="wrap grid md:grid-cols-2">
+    <div class="md:pr-14 pb-10 md:pb-0"><h3 class="text-3xl">Para empresas</h3><p class="text-mute mt-3 max-w-md">Automação de processos, implantação de ERP e PDV, organização de redes Cisco e servidores, pipelines de deploy e monitoramento contínuo.</p></div>
+    <div class="md:pl-14 md:border-l border-line pt-10 md:pt-0 border-t md:border-t-0"><h3 class="text-3xl">Para pessoas e autônomos</h3><p class="text-mute mt-3 max-w-md">Sites profissionais, aplicativos, sistemas sob medida para novos negócios, configuração de infraestrutura e mentoria técnica.</p></div>
+  </div>
+</section>
+
+<section id="cases" data-page="cases" class="sec bg-carb">
+  <div class="wrap split">
+    <div class="side"><h2 class="text-3xl md:text-5xl">Projetos entregues</h2>
+      <div class="flex flex-wrap gap-6 mt-6" role="group" aria-label="Filtrar projetos" id="filters"><button class="chip" aria-pressed="true" data-f="all">Todos</button><button class="chip" aria-pressed="false" data-f="Software">Software</button><button class="chip" aria-pressed="false" data-f="Cloud">Cloud</button><button class="chip" aria-pressed="false" data-f="Architecture">Arquitetura</button></div></div>
+    <div id="caselist"></div>
+  </div>
+</section>
+
+<section id="operacao" data-page="operacao" class="sec">
+  <div class="wrap">
+    <h2 class="text-3xl md:text-5xl mb-16">Como o trabalho acontece</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="lideranca" data-page="lideranca" class="sec bg-carb">
+  <div class="wrap split">
+    <div class="side"><h2 class="text-3xl md:text-5xl">Matheus Pires</h2><p class="text-mute mt-3">Fundador e engenheiro de software</p></div>
+    <div>
+      <p class="text-2xl md:text-3xl leading-snug max-w-3xl disp !font-semibold">Mais de 8 anos em sistemas de alta criticidade: investment banking, meios de pagamento POS/Linux e arquiteturas SaaS e ERP.</p>
+      <p class="text-mute mt-8 max-w-2xl">Você fala direto com quem executa, sem intermediário comercial. A atuação em um dos maiores bancos de investimento da América Latina e em fabricante de terminais de pagamento resolve desde problema físico de rede Cisco e servidor Linux até clusters Kubernetes, AWS e pipelines automatizados.</p>
+      <p class="text-sm text-mute mt-8 max-w-2xl">Técnico em Redes de Computadores (ETEC), Tecnólogo em ADS (FATEC) e Pós-graduado em Engenharia de Software (PUC Minas).</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" data-page="contato" class="sec cta">
+  <div class="wrap grid lg:grid-cols-2 gap-16">
+    <div>
+      <h2 class="text-4xl md:text-6xl max-w-lg">Descreva o cenário. A resposta vem direto do especialista.</h2>
+      <div class="mt-10 space-y-3 text-lg">
+        <p><a class="lnk" href="https://wa.me/5511930342036" target="_blank" rel="noopener"><span class="mono text-base">+55 (11) 93034-2036</span></a> <span class="text-sm ml-2 opacity-70">WhatsApp</span></p>
+        <p><a class="lnk break-all" href="mailto:matheus.lpiress@gmail.com">matheus.lpiress@gmail.com</a></p>
+      </div>
+    </div>
+    <form id="f" class="space-y-6" novalidate>
+      <div><label for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
+      <div><label for="emp">Empresa ou pessoa física</label><input id="emp" autocomplete="organization"></div>
+      <div><label for="frente">Frente de interesse</label><select id="frente"><option>Desenvolvimento sob medida</option><option>Infraestrutura, redes Cisco, AWS & Kubernetes</option><option>Observabilidade (Datadog, Grafana, Splunk, Zabbix)</option><option>CI/CD & DevOps (Azure Pipelines)</option><option>Dados e arquitetura</option><option>Consultoria e suporte</option></select></div>
+      <div><label for="desc">O que você precisa</label><textarea id="desc" rows="3" required></textarea></div>
+      <p id="err" class="text-sm err" hidden>Preencha nome e descrição para abrir o WhatsApp.</p>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="wrap py-8 text-xs text-mute flex flex-wrap justify-between gap-x-8 gap-y-3">
+    <span><span class="logo text-fg text-sm">VHM TECH</span> Engenharia de software e infraestrutura</span>
+    <span>Cotia, Grande São Paulo. Atendimento em todo o Brasil.</span>
+    <span class="flex gap-5"><a class="lnk" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a class="lnk" href="https://github.com/MattLPires" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="mono">CNPJ: XX.XXX.XXX/0001-XX</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,tg=document.getElementById('tg'),saved=null;
+  try{saved=localStorage.getItem('vhm-theme')}catch(e){}
+  root.dataset.theme=(saved==='light'||saved==='dark')?saved:'light';
+  tg.addEventListener('click',function(){
+    var n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;
+    try{localStorage.setItem('vhm-theme',n)}catch(e){}saved=n;
+  });
+
+  var pages=['home','frentes','ferramentas','cases','operacao','lideranca','contato'];
+  var routeNames={home:'VHM Tech',frentes:'Frentes de atuação',ferramentas:'Ferramentas e tecnologias',cases:'Projetos entregues',operacao:'Como trabalhamos',lideranca:'Liderança',contato:'Contato'};
+  var nav=document.getElementById('nav'),menuToggle=document.getElementById('menuToggle');
+  function showRoute(){
+    var page=location.hash.replace(/^#\/?/,'');
+    if(pages.indexOf(page)<0)page='home';
+    document.querySelectorAll('[data-page]').forEach(function(el){el.classList.toggle('route-hidden',el.dataset.page!==page)});
+    nav.querySelectorAll('a[href^="#/"]').forEach(function(a){if(a.getAttribute('href')==='#/'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.title=routeNames[page]+' — VHM Tech';
+    nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Abrir menu de navegação');
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',showRoute);
+  menuToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.setAttribute('aria-label',open?'Fechar menu de navegação':'Abrir menu de navegação');
+  });
+  if(pages.indexOf(location.hash.replace(/^#\/?/,' '))<0&&!location.hash)history.replaceState(null,'','#/home');
+  showRoute();
+
+  var slides=[
+    ['Estúdio Tech VHM em Tons de Ciano.png','Soluções digitais para impulsionar o seu negócio','Materiais e soluções digitais da VHM Tech'],
+    ['Espaço Tech VHM com Arquitetura em Destaque.png','Arquitetura pensada para crescer','Arquitetura de solução e ambiente de trabalho VHM Tech'],
+    ['Central de Monitoramento em Neon.png','Observabilidade para operações confiáveis','Painel de monitoramento de infraestrutura e aplicações'],
+    ['Dashboard de Business Intelligence em Neon Teal.png','Dados que apoiam decisões melhores','Dashboard de Business Intelligence da VHM Tech'],
+    ['Painel OrçaFácil em Workspace Moderno.png','Sistemas sob medida para o seu negócio','Painel de gestão OrçaFácil em um workspace'],
+    ['Rack de Servidores com Iluminação Ciano.png','Infraestrutura estável e segura','Rack de servidores e equipamentos de rede']
+  ];
+  var slideIndex=0,carouselImage=document.getElementById('carouselImage'),carouselTitle=document.getElementById('carouselTitle'),carouselCount=document.getElementById('carouselCount'),carouselDots=document.getElementById('carouselDots');
+  function showSlide(index){
+    slideIndex=(index+slides.length)%slides.length;
+    var slide=slides[slideIndex];
+    carouselImage.src='assets-carroussel/'+slide[0];carouselImage.alt=slide[2];carouselTitle.textContent=slide[1];
+    carouselCount.textContent=('0'+(slideIndex+1)).slice(-2)+' / '+('0'+slides.length).slice(-2);
+    carouselDots.querySelectorAll('button').forEach(function(dot,i){dot.setAttribute('aria-current',i===slideIndex?'true':'false')});
+  }
+  carouselDots.innerHTML=slides.map(function(slide,i){return '<button class="carousel-dot" type="button" aria-label="Mostrar apresentação '+(i+1)+'" aria-current="'+(i===0?'true':'false')+'"></button>'}).join('');
+  carouselDots.addEventListener('click',function(e){var dot=e.target.closest('button');if(dot)showSlide(Array.prototype.indexOf.call(carouselDots.children,dot))});
+  document.getElementById('carouselPrev').addEventListener('click',function(){showSlide(slideIndex-1)});
+  document.getElementById('carouselNext').addEventListener('click',function(){showSlide(slideIndex+1)});
+  showSlide(0);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var carousel=document.getElementById('carousel'),timer=window.setInterval(function(){if(!carousel.matches(':hover')&&!carousel.contains(document.activeElement))showSlide(slideIndex+1)},6000);
+    carousel.addEventListener('mouseenter',function(){window.clearInterval(timer)});
+    carousel.addEventListener('mouseleave',function(){timer=window.setInterval(function(){showSlide(slideIndex+1)},6000)});
+  }
+
+  var F=[['Desenvolvimento sob medida','ERP, SaaS, aplicações web, APIs e aplicativos.','Sistemas multi-tenant, ERPs com emissão fiscal (NF-e/NFC-e Sefaz), portais administrativos, landing pages de alta conversão e APIs em Python, Node.js, .NET, Vue e React com esteiras CI/CD no Azure Pipelines.'],
+   ['Infraestrutura, Redes & Cloud','Redes Cisco, servidores Linux, Kubernetes e AWS.','Estruturação de redes corporativas (switching/routing Cisco), clusters Kubernetes, servidores Linux, backups automatizados, arquitetura na AWS e segurança com SSL/TLS.'],
+   ['Observabilidade e performance','Monitoramento, métricas, logs e desempenho.','Painéis em tempo real, tracing distribuído e alertas proativos com Datadog, Grafana, Splunk e Zabbix para detectar gargalos antes que afetem o usuário final.'],
+   ['Dados e arquitetura','Bancos de dados, integração e arquitetura.','Modelagem e tuning em PostgreSQL, SQL Server, MongoDB e Redis, mensageria assíncrona com RabbitMQ e modernização de sistemas legados.'],
+   ['Consultoria e suporte','Análise técnica e suporte especializado.','Diagnóstico de arquitetura e segurança, automação de deploy com Azure Pipelines, revisão de código e suporte remoto nacional ou presencial na Grande SP.']];
+  var acc=document.getElementById('acc');
+  acc.innerHTML=F.map(function(f,i){return '<div class="acc'+(i?'':' open')+'"><button class="acc-h" aria-expanded="'+(i?'false':'true')+'" aria-controls="p'+i+'"><span class="mono text-sm text-mute">'+(i+1)+'</span><span class="disp t">'+f[0]+'</span><span class="ic"></span></button><div class="acc-b" id="p'+i+'"><div><p class="pb-1">'+f[1]+'</p><p class="text-mute pb-7 pt-2">'+f[2]+'</p></div></div></div>'}).join('');
+  acc.addEventListener('click',function(e){var b=e.target.closest('.acc-h');if(!b)return;var a=b.parentNode,o=a.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+  /* Matriz de Ferramentas com Logos Vetoriais */
+  var TOOLS = [
+    {
+      name: 'Datadog',
+      cat: 'OBSERVABILIDADE · APM',
+      desc: 'Tracing distribuído (APM), métricas de infraestrutura e alertas em tempo real.',
+      img: 'assets-tools/datadog.jxl',
+      alt: 'Datadog'
+    },
+    {
+      name: 'Grafana',
+      cat: 'OBSERVABILIDADE · MÉTRICAS',
+      desc: 'Dashboards operacionais unificados, visualização de séries temporais e SLOs.',
+      img: 'assets-tools/grafana.webp',
+      alt: 'Grafana'
+    },
+    {
+      name: 'Splunk',
+      cat: 'OBSERVABILIDADE · LOGS',
+      desc: 'Indexação massiva de logs, correlação de eventos e investigação de incidentes.',
+      img: 'assets-tools/splunk.jpg',
+      alt: 'Splunk'
+    },
+    {
+      name: 'Zabbix',
+      cat: 'MONITORAMENTO DE INFRA',
+      desc: 'Monitoramento contínuo de servidores, switches, links SNMP e disponibilidade.',
+      img: 'assets-tools/Zabbix_logo.png',
+      alt: 'Zabbix'
+    },
+    {
+      name: 'AWS',
+      cat: 'ARQUITETURA CLOUD',
+      desc: 'EC2, ECS, S3, RDS, IAM, VPC e arquiteturas cloud resilientes de alta escala.',
+      img: 'assets-tools/aws.webp',
+      alt: 'Amazon Web Services'
+    },
+    {
+      name: 'Kubernetes',
+      cat: 'ORQUESTRAÇÃO · K8S',
+      desc: 'Orquestração de containers, auto-scaling, ingress e alta disponibilidade.',
+      img: 'assets-tools/kubernetes.webp',
+      alt: 'Kubernetes'
+    },
+    {
+      name: 'Cisco',
+      cat: 'REDES · SEGURANÇA',
+      desc: 'Roteamento, switching, VLANs, firewalls e topologias de redes corporativas.',
+      img: 'assets-tools/cisco logo png.webp',
+      alt: 'Cisco'
+    },
+    {
+      name: 'Azure Pipelines',
+      cat: 'CI/CD · AUTOMAÇÃO',
+      desc: 'Esteiras automatizadas de build, testes, validação de segurança e deploy contínuo.',
+      img: 'assets-tools/azure.png',
+      alt: 'Azure Pipelines'
+    }
+  ];
+  document.getElementById('toolgrid').innerHTML = TOOLS.map(function(t){
+    return '<div class="tool-card">' +
+      '<div class="flex items-center justify-between mb-5">' +
+        '<div class="tool-logo"><img src="' + t.img + '" alt="' + t.alt + '" loading="lazy"></div>' +
+        '<span class="text-[10px] uppercase tracking-wide text-mute">' + t.cat + '</span>' +
+      '</div>' +
+      '<h3 class="text-lg">' + t.name + '</h3>' +
+      '<p class="text-mute text-xs mt-2 leading-relaxed">' + t.desc + '</p>' +
+    '</div>';
+  }).join('');
+
+  var C=[['Software','Simplatec','ERP modular e PDV com emissão fiscal (NFC-e via Sefaz), controle de estoque, fluxo de caixa e gestão multi-tenant.','Software e dados'],
+   ['Software','Tô na Escola','Plataforma SaaS de frequência escolar com reconhecimento facial (OpenCV) e painéis analíticos de BI.','Software e IA'],
+   ['Cloud','AnatomyIA','Processamento de documentos e exames, simulados e checkout integrado em infraestrutura AWS com CI/CD automatizado.','SaaS e cloud'],
+   ['Architecture','Sistemas financeiros e meios de pagamento','Arquiteturas de alta escala em Kubernetes e AWS, mensageria assíncrona, observabilidade com Datadog/Splunk e terminais POS Linux.','Arquitetura e observabilidade']];
+  var cl=document.getElementById('caselist');
+  cl.innerHTML=C.map(function(c,i){return '<div class="row cs" data-t="'+c[0]+'"><span class="mono text-sm text-mute">0'+(i+1)+'</span><div><h3 class="text-xl">'+c[1]+'</h3><p class="text-mute mt-1 max-w-xl">'+c[2]+'</p></div><span class="text-sm text-mute md:text-right">'+c[3]+'</span></div>'}).join('');
+  var chips=document.querySelectorAll('#filters .chip');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    cl.querySelectorAll('.row').forEach(function(r){r.hidden=!(c.dataset.f==='all'||r.dataset.t===c.dataset.f)});
+  })});
+
+  var S=[['Diagnóstico','Reunião online ou visita técnica na Grande SP para mapear o cenário atual.'],['Arquitetura e proposta','Escopo fechado, cronograma e orçamento transparente com Nota Fiscal.'],['Execução','Desenvolvimento iterativo, automação CI/CD e comunicação direta.'],['Implantação e suporte','Publicação em produção, monitoramento ativo e acompanhamento.']];
+  document.getElementById('steps').innerHTML=S.map(function(s,i){return '<li><div class="num" aria-hidden="true">'+(i+1)+'</div><h3 class="text-xl mt-5"><span class="sr-only">Etapa '+(i+1)+': </span>'+s[0]+'</h3><p class="text-mute mt-2 text-sm max-w-[240px]">'+s[1]+'</p></li>'}).join('');
+
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return document.getElementById(i).value.trim()},n=g('nome'),dd=g('desc'),err=document.getElementById('err');
+    if(!n||!dd){err.hidden=false;return}
+    err.hidden=true;
+    var m='Olá, Matheus! Vim pelo site da VHM Tech.\n\nNome: '+n+'\nEmpresa/Pessoa física: '+(g('emp')||'—')+'\nFrente de interesse: '+g('frente')+'\n\nDescrição: '+dd;
+    window.open('https://wa.me/5511930342036?text='+encodeURIComponent(m),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
