@@ -212,7 +212,7 @@ function Carousel() {
       ))}
       <div className="carousel-shade" />
       <div className="carousel-copy">
-        <p className="eyebrow">VHM TECH <span>—</span> {String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</p>
+        <p className="eyebrow">VHM TECH</p>
         <h1>{slides[active].title}</h1>
         <p>Engenharia de software, infraestrutura e dados para operações que não podem parar.</p>
         <Link to="/frentes" className="button">Conheça nossas soluções <span aria-hidden="true">→</span></Link>
